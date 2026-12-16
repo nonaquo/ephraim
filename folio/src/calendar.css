@@ -1,0 +1,175 @@
+/* The month and agenda share a selected date. */
+.today{width:fit-content;border-radius:5px}
+.today:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.calendarTitle .rightActions{gap:12px}
+.iconbtn.exportMonth{border:1px solid var(--line);height:44px;width:44px;background:var(--paper);color:var(--accent)}
+.iconbtn.exportMonth:hover{background:var(--tint)}
+.calLayout{display:grid;grid-template-columns:minmax(0,2.04fr) minmax(316px,1fr);gap:var(--gap);align-items:start}
+.monthPanel{padding:0;overflow:hidden}
+.monthTop,.monthBtns,.calFilters,.calFilter,.dayPlanHead,.dayPlanHead>div+div,.jumpHead,.entryTime,.sampleWarning{display:flex;align-items:center}
+.monthTop,.dayPlanHead,.jumpHead{justify-content:space-between;gap:8px}
+.monthTop{padding:20px var(--pad) 0}
+.monthTitle{font-size:1.33rem;font-weight:680;letter-spacing:-.04em;gap:9px;text-align:left;padding-block:4px}
+.monthTitle:hover{color:var(--accent)}
+.monthTitle .ico,.dayPlanHead .ico,.monthBtns .ico{color:var(--dim)}
+.monthBtns{gap:6px;margin-right:-7px}
+.calFilters{padding:8px var(--pad) 18px;gap:5px;margin-left:-5px}
+.calFilter{gap:7px;font-size:.875rem;font-weight:530;color:var(--muted);height:32px;padding-inline:12px;border-radius:9px}
+.calFilter.on{background:var(--tint);color:var(--accent);font-weight:620}
+.calFilter:not(.on):hover{background:var(--lite)}
+.calDot{height:8px;width:8px;border-radius:50%;background:var(--stripe)}
+.weekdayNames,.dateGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.weekdayNames{font-size:.8125rem;color:var(--dim);font-weight:565;text-align:center;background:var(--soft);border-block:1px solid var(--line);padding:10px 0}
+.dateCell{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;position:relative;border-radius:0;background:var(--paper);min-width:0;padding:6px 7px 8px;min-height:clamp(102px,7.5vw,116px);font-size:.875rem;text-align:left}
+.dateCell:not(:nth-child(7n)){border-right:1px solid var(--line)}
+.dateCell:nth-child(n+8){border-top:1px solid var(--line)}
+.dateCell:focus-visible{outline-offset:-4px;z-index:2}
+.dateCell.otherMonth{background:color-mix(in srgb,var(--paper) 33%,var(--soft));color:var(--dim)}
+.dateCell.otherMonth .cellItems{opacity:.49}
+.dateCell:hover{background:var(--soft)}
+.dateCell.chosen{background:color-mix(in srgb,var(--paper) 48%,var(--tint))}
+.dateCell.chosen:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--accent);pointer-events:none;border-radius:9px}
+.dateNumber{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:.88rem;font-weight:565;color:inherit;line-height:1}
+.chosen .dateNumber{color:var(--accent);font-weight:715}
+.dateCell.thisDay .dateNumber{background:#2863f1;color:white;font-weight:650}
+.cellItems{display:flex;flex-direction:column;gap:3px;min-width:0}
+.calLabel{display:flex;align-items:center;justify-content:flex-start;gap:5px;font-size:.75rem;font-weight:565;line-height:1.4;padding:2px 5px;border-radius:5px;letter-spacing:-.015em;min-width:0;max-width:100%}
+.calLabel>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.calLabel svg{stroke-width:2.1}
+.calLabel.finished{color:var(--dim);background:var(--lite);text-decoration:line-through}
+.dailyPlan{padding-bottom:0;position:sticky;top:16px}
+.dayPlanHead{padding-bottom:19px;border-bottom:1px solid var(--line)}
+.dayPlanHead>div+div{gap:0;margin-right:-7px}
+.dayPlanHead h2{font-size:1.43rem;letter-spacing:-.045em;margin-top:3px}
+.dayPlanHead>div>span,.menuDate{font-weight:550;color:var(--dim);font-size:.875rem}
+.dailyPlan .addline{margin:0;min-height:61px;width:100%}
+.dailyPlan .addline .ico:last-child{margin-left:3px}
+.menuDate{padding:9px 14px 11px;border-bottom:1px solid var(--line);margin-bottom:5px}
+.calEntry{display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid var(--line);padding:18px 0}
+.calEntry:last-child{border-bottom:0}
+.calEntry .tick{margin-top:2px}
+.entryOpen{flex:1;min-width:0;justify-content:flex-start;text-align:left;gap:12px;align-items:flex-start}
+.entryType{height:37px;width:37px;display:grid;place-items:center;border-radius:11px;flex:none}
+.entryText{min-width:0;display:flex;flex-direction:column;gap:5px}
+.entryText>b{font-size:.97rem;line-height:1.38;letter-spacing:-.023em}
+.entryOpen:hover b{color:var(--accent)}
+.entryTime,.entryMeta{color:var(--dim);font-size:.815rem;line-height:1.44;overflow-wrap:anywhere}
+.entryTime{flex-wrap:wrap;font-weight:550;gap:7px}
+.entryTime em{font-style:normal;color:var(--accent);font-size:.77rem}
+.entryTime em.late{color:var(--danger)}
+.entryMeta{font-weight:420}
+.calEntry.done .entryText b{text-decoration:line-through;color:var(--dim)}
+.calEntry.done .entryType{background:var(--lite);color:var(--dim)}
+.jumpDialog{width:min(360px,calc(100% - 28px))}
+.jumpBox{padding:0 18px 22px}
+.jumpHead{border-block:1px solid var(--line);padding-block:9px}
+.jumpHead b{font-size:1.125rem}
+.jumpGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:15px}
+.jumpGrid button{padding:14px 0;border-radius:10px;font-size:.92rem;font-weight:560;color:var(--muted)}
+.jumpGrid button:hover{background:var(--lite)}
+.jumpGrid button.on{background:var(--tint);color:var(--accent)}
+.confirm .sampleWarning{font-size:.86rem;gap:9px;color:var(--muted);padding:11px 12px;background:var(--soft);border-radius:10px}
+.sampleWarning .ico{color:var(--accent)}
+.shortName{display:none}
+@media(max-width:1280px){
+ .top nav{gap:3px}
+ .top nav .navitem{padding-inline:12px;gap:7px}
+ .calLayout{grid-template-columns:minmax(0,2.1fr) minmax(304px,1fr)}
+ .dateCell{padding-inline:5px}
+ .calLabel{padding-inline:4px;gap:4px}
+}
+@media(max-width:1110px){
+ .top nav .navitem{padding-inline:8px;gap:6px}
+ .top .tools{gap:0}
+ .calLayout{grid-template-columns:minmax(0,2.1fr) minmax(296px,1fr)}
+ .entryOpen{gap:9px}
+ .dayPlanHead h2{font-size:1.26rem}
+ .dateCell{padding-inline:4px}
+ .dateCell .calLabel{padding-inline:4px;gap:4px}
+ .dateCell .calLabel .ico{display:none}
+}
+@media(min-width:731px) and (max-width:980px){
+ .top{gap:6px}
+ .top nav{gap:1px}
+ .top nav .navitem{padding-inline:6px;font-size:.85rem;gap:5px}
+ .calLayout{grid-template-columns:minmax(0,1fr) 270px;gap:14px}
+ .calLayout .card{--pad:16px}
+ .monthTitle{font-size:1.1rem;gap:4px}
+ .monthBtns{gap:0}
+ .calendarTitle .rightActions{gap:8px}
+ .calFilter{font-size:.81rem;padding-inline:8px;gap:5px}
+ .calFilters{margin-left:-3px;gap:2px}
+ .dailyPlan .entryType{width:31px;height:31px;border-radius:9px}
+ .dailyPlan .entryType svg{width:16px}
+ .entryText b{font-size:.9rem}
+ .dayPlanHead .iconbtn{width:29px}
+ .entryTime,.entryMeta{font-size:.785rem}
+ .calEntry{gap:5px}
+}
+@media(min-width:731px) and (max-width:870px){
+ .top nav .navitem svg{display:none}
+ .top nav .navitem{padding-inline:9px;font-size:.86rem}
+ .calLayout{grid-template-columns:minmax(0,1fr)}
+ .calLayout .dailyPlan{position:static}
+ .calLayout .entryList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+ .calLayout .entryList .blank{grid-column:1/-1}
+ .calEntry{border-bottom:none}
+}
+@media(max-width:980px){
+ .dateCell{min-height:83px;align-items:center;justify-content:center;padding-inline:2px;gap:8px}
+ .dateNumber{height:31px;width:31px;font-size:1rem}
+ .dateCell .cellItems{flex-direction:row;gap:4px;min-height:7px;justify-content:center}
+ .dateCell .calLabel{padding:0;border-radius:50%;background:var(--stripe);height:7px;width:7px}
+ .dateCell .calLabel.finished{background:var(--track);box-shadow:inset 0 0 0 1px var(--stripe)}
+ .dateCell .calLabel span{display:none}
+}
+@media(max-width:730px){
+ .calendarTitle{align-items:center;flex-direction:row;gap:6px}
+ .calendarTitle p{display:none}
+ .calendarTitle .rightActions{align-items:center;gap:7px}
+ .calendarTitle .primary{height:39px;gap:6px;padding-inline:12px;font-size:.875rem}
+ .calendarTitle .iconbtn.exportMonth{height:39px;width:39px}
+ .calendarTitle .demo{display:none}
+ .calLayout{display:flex;flex-direction:column;gap:15px}
+ .monthPanel,.dailyPlan{position:static;width:100%}
+ .monthTitle{font-size:1.12rem;gap:5px}
+ .monthTop{padding:13px 15px 7px}
+ .monthBtns{gap:1px}
+ .monthBtns .small{font-size:.8rem;padding-inline:10px;height:32px}
+ .monthBtns .iconbtn{width:31px}
+ .weekdayNames{font-size:.755rem;padding-block:8px}
+ .calFilter{flex:1;padding-inline:7px;font-size:.81rem;min-width:0;gap:6px}
+ .calFilter:first-child{flex:.6}
+ .calFilters{padding:2px 9px 11px;margin:0;gap:2px}
+ .dateCell{padding:4px 0 7px;gap:6px;min-height:clamp(52px,13.9vw,69px)}
+ .dateCell.chosen:after{border-radius:8px}
+ .dateNumber{font-size:.9rem;height:27px;width:27px}
+ .dateCell .calLabel{width:6px;height:6px}
+ .dateCell .cellItems{min-height:6px;gap:3px}
+ .dayPlanHead{padding-bottom:12px}
+ .dayPlanHead h2{font-size:1.24rem}
+ .dayPlanHead>div>span{font-size:.81rem}
+ .calEntry{padding:15px 0}
+ .dailyPlan .addline{min-height:51px}
+}
+@media(max-width:459px){
+ #mobile .navitem{font-size:.755rem;letter-spacing:-.026em}
+ #mobile .longName{display:none}
+ #mobile .shortName{display:inline}
+ .monthTop{padding-inline:12px}
+ .calendarTitle h1{font-size:1.55rem}
+}
+@media(max-width:365px){
+ .calendarTitle .rightActions{gap:4px}
+ .calendarTitle .primary{padding-inline:9px;font-size:.802rem}
+ .calendarTitle .primary svg:last-child{display:none}
+ .monthTitle{font-size:.975rem;gap:2px}
+ .monthBtns .iconbtn{width:26px}
+ .monthBtns .small{font-size:.78rem;padding-inline:7px}
+ .calFilters{padding-inline:4px}
+ .calFilter{gap:4px;padding-inline:4px;font-size:.75rem}
+ .calDot{width:6px;height:6px}
+ .dateCell{min-height:47px;gap:4px}
+ .dateCell .cellItems{gap:2px}
+}
+
